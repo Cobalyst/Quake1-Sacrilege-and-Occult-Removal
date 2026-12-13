@@ -1,0 +1,2010 @@
+{
+ "be35ecbe4f22": {
+  "recipe": "button",
+  "name": "+0btn32",
+  "size": "32x32",
+  "state": "on"
+ },
+ "c19203c28efe": {
+  "recipe": "button",
+  "name": "+0button",
+  "size": "48x48",
+  "state": "on"
+ },
+ "3050700b4014": {
+  "recipe": "button",
+  "name": "+0BUTTON",
+  "size": "24x24",
+  "state": "on"
+ },
+ "b3fa1ac3167c": {
+  "recipe": "button",
+  "name": "+0floorsw",
+  "size": "64x64",
+  "state": "on"
+ },
+ "11f5ef985338": {
+  "recipe": "button",
+  "name": "+0FLOORSW",
+  "size": "32x32",
+  "state": "on"
+ },
+ "186eeaee967a": {
+  "recipe": "button",
+  "name": "+1_rwswitch4",
+  "size": "32x32",
+  "state": "on"
+ },
+ "19857d200176": {
+  "recipe": "button",
+  "name": "+1btn32",
+  "size": "32x32",
+  "state": "on"
+ },
+ "6a21d98b4229": {
+  "recipe": "button",
+  "name": "+1button",
+  "size": "48x48",
+  "state": "on"
+ },
+ "b25468b9684a": {
+  "recipe": "button",
+  "name": "+1BUTTON",
+  "size": "24x24",
+  "state": "on"
+ },
+ "4be69d28e16f": {
+  "recipe": "button",
+  "name": "+1floorsw",
+  "size": "64x64",
+  "state": "on"
+ },
+ "09bbc88c51e9": {
+  "recipe": "button",
+  "name": "+1FLOORSW",
+  "size": "32x32",
+  "state": "on"
+ },
+ "81c4840d9ae5": {
+  "recipe": "button",
+  "name": "+2_rwswitch4",
+  "size": "32x32",
+  "state": "on"
+ },
+ "b828e81e3e5d": {
+  "recipe": "button",
+  "name": "+2btn32",
+  "size": "32x32",
+  "state": "on"
+ },
+ "e995cc8ee43b": {
+  "recipe": "button",
+  "name": "+2button",
+  "size": "48x48",
+  "state": "on"
+ },
+ "15296211d2c2": {
+  "recipe": "button",
+  "name": "+2BUTTON",
+  "size": "24x24",
+  "state": "on"
+ },
+ "856183527cb1": {
+  "recipe": "button",
+  "name": "+2floorsw",
+  "size": "64x64",
+  "state": "on"
+ },
+ "96903c355b47": {
+  "recipe": "button",
+  "name": "+3btn32",
+  "size": "32x32",
+  "state": "on"
+ },
+ "f47210fc3fb8": {
+  "recipe": "button",
+  "name": "+3button",
+  "size": "48x48",
+  "state": "on"
+ },
+ "17696e356d67": {
+  "recipe": "button",
+  "name": "+3floorsw",
+  "size": "64x64",
+  "state": "on"
+ },
+ "2c1d95603d0e": {
+  "recipe": "button",
+  "name": "wswitch4",
+  "size": "32x32",
+  "state": "on"
+ },
+ "24bde907f341": {
+  "recipe": "button",
+  "name": "+a_rwswitch4",
+  "size": "32x32",
+  "state": "off"
+ },
+ "3a4ae0309370": {
+  "recipe": "button",
+  "name": "+abtn32",
+  "size": "32x32",
+  "state": "off"
+ },
+ "44473e5f24d8": {
+  "recipe": "button",
+  "name": "+abutton",
+  "size": "48x48",
+  "state": "off"
+ },
+ "0372aec2450a": {
+  "recipe": "button",
+  "name": "+afloorsw",
+  "size": "64x64",
+  "state": "off"
+ },
+ "401be4498dac": {
+  "recipe": "button",
+  "name": "met5_3",
+  "size": "64x64",
+  "state": "on"
+ },
+ "a4d8d9522b0b": {
+  "recipe": "button",
+  "name": "MET5_3",
+  "size": "32x32",
+  "state": "on"
+ },
+ "3e81f58fa946": {
+  "recipe": "button",
+  "name": "metalt1_2",
+  "size": "64x64",
+  "state": "on"
+ },
+ "83021056b6a6": {
+  "recipe": "button",
+  "name": "METALT1_2",
+  "size": "32x32",
+  "state": "on"
+ },
+ "d4207e0d8c5d": {
+  "recipe": "button",
+  "name": "metalt1_7",
+  "size": "64x64",
+  "state": "on"
+ },
+ "00ae17cc6d5a": {
+  "recipe": "button",
+  "name": "METALT1_7",
+  "size": "32x32",
+  "state": "on"
+ },
+ "e6af7f12536f": {
+  "recipe": "button",
+  "name": "id1:maps/vault/jrwiz3.bsp#",
+  "size": "64x64",
+  "state": "on"
+ },
+ "6b1d7952482b": {
+  "recipe": "deblood",
+  "name": "door03_2",
+  "size": "128x192",
+  "colour": [
+   90,
+   10,
+   8
+  ],
+  "period": [
+   16,
+   16
+  ]
+ },
+ "7a45d250dde2": {
+  "recipe": "floor_shape",
+  "name": "summon",
+  "size": "128x128",
+  "cell": 16,
+  "shape": [
+   [
+    64,
+    10
+   ],
+   [
+    4,
+    114
+   ],
+   [
+    124,
+    114
+   ]
+  ],
+  "colour": [
+   34,
+   44,
+   200
+  ],
+  "alpha": 0.93,
+  "note": "magic circle, glyphs and pentagram taken off the tiles; one big plain blue triangle painted on instead (no logo)"
+ },
+ "0b82163c526a": {
+  "recipe": "repaint",
+  "name": "vl_wall02b",
+  "size": "128x128",
+  "colour": [
+   100,
+   12,
+   10
+  ],
+  "period": [
+   32,
+   32
+  ]
+ },
+ "2eca39bf145b": {
+  "recipe": "repaint",
+  "name": "TF_Rune1_4",
+  "size": "128x128",
+  "colour": [
+   100,
+   10,
+   8
+  ],
+  "period": [
+   16,
+   16
+  ]
+ },
+ "d40ba0173655": {
+  "recipe": "repaint",
+  "name": "TF_RuneMet3_4",
+  "size": "128x128",
+  "colour": [
+   100,
+   10,
+   8
+  ],
+  "period": [
+   16,
+   16
+  ]
+ },
+ "5f684024084a": {
+  "recipe": "copy_logo",
+  "name": "vl_crate1a_sd",
+  "size": "64x64",
+  "source": "b00fe48ad899"
+ },
+ "40a70c34532f": {
+  "recipe": "copy_logo",
+  "name": "vl_crate1a_tp",
+  "size": "64x64",
+  "source": "03bada690b67"
+ },
+ "4ab7835efd0b": {
+  "recipe": "copy_logo",
+  "name": "vl_crate2a_sd",
+  "size": "64x64",
+  "source": "039bd69757cb"
+ },
+ "4992c4e3bd68": {
+  "recipe": "copy_logo",
+  "name": "vl_crate2a_tp",
+  "size": "64x64",
+  "source": "5a0b9e9c9d70"
+ },
+ "b126eb1a11d3": {
+  "recipe": "copy_logo",
+  "name": "vl_crate3a_sd",
+  "size": "32x32",
+  "source": "7929152f6cc1"
+ },
+ "0c3c556c3597": {
+  "recipe": "copy_logo",
+  "name": "vl_crate3a_tp",
+  "size": "32x32",
+  "source": "28cd299568e7"
+ },
+ "ce609846efd6": {
+  "recipe": "copy_logo",
+  "name": "vl_crate4a_sd",
+  "size": "32x32",
+  "source": "bb44949185fd"
+ },
+ "f5167e8f2582": {
+  "recipe": "copy_logo",
+  "name": "vl_crate4a_tp",
+  "size": "32x32",
+  "source": "36a59a58e967"
+ },
+ "401f79f0cad9": {
+  "recipe": "clone",
+  "name": "window03",
+  "size": "256x192",
+  "source": "0d2a6b293cb0",
+  "boxes": [
+   [
+    91,
+    18,
+    20,
+    42,
+    109,
+    18
+   ],
+   [
+    147,
+    18,
+    20,
+    42,
+    127,
+    18
+   ]
+  ],
+  "ring": {
+   "cx": 128,
+   "cy": 98.5,
+   "ratio": 0.78,
+   "r0": 56,
+   "r1": 70
+  }
+ },
+ "3eab2a1a384f": {
+  "recipe": "hatch",
+  "name": "mg_hatch1",
+  "size": "192x192",
+  "cx": 95.5,
+  "cy": 95.5,
+  "r_in": 90.5,
+  "src": [
+   74,
+   12,
+   117,
+   36
+  ],
+  "logo": 0.75,
+  "note": "inverted star bands and their points removed: the plate inside the rim redone from its own bump rows, logo carved"
+ },
+ "d83473ae9cc6": {
+  "recipe": "door_emblem",
+  "name": "adoor02_2",
+  "size": "128x192"
+ },
+ "cded7a1a88e0": {
+  "recipe": "crucifix",
+  "name": "muh_bad",
+  "size": "320x192"
+ },
+ "3b8fc6596d74": {
+  "recipe": "icon",
+  "name": "DISC",
+  "size": "24x24"
+ },
+ "dd550b6ecffd": {
+  "recipe": "icon",
+  "name": "SB_INVULN",
+  "size": "16x16"
+ },
+ "0d2a6b293cb0": {
+  "recipe": "clone",
+  "name": "window03",
+  "size": "256x192",
+  "boxes": [
+   [
+    91,
+    18,
+    20,
+    42,
+    109,
+    18
+   ],
+   [
+    147,
+    18,
+    20,
+    42,
+    127,
+    18
+   ]
+  ],
+  "ring": {
+   "cx": 128,
+   "cy": 98.5,
+   "ratio": 0.78,
+   "r0": 56,
+   "r1": 70
+  }
+ },
+ "cd337c0b855b": {
+  "recipe": "clone",
+  "name": "window01",
+  "size": "256x192",
+  "boxes": [
+   [
+    91,
+    20,
+    20,
+    41,
+    109,
+    20
+   ],
+   [
+    147,
+    20,
+    20,
+    41,
+    127,
+    20
+   ]
+  ],
+  "ring": {
+   "cx": 128,
+   "cy": 99.5,
+   "ratio": 0.76,
+   "r0": 56,
+   "r1": 70,
+   "red_r1": 79,
+   "red_r0": 52
+  }
+ },
+ "181a1866ce47": {
+  "recipe": "clone",
+  "name": "carch03",
+  "size": "256x192",
+  "boxes": [
+   [
+    91,
+    12,
+    20,
+    42,
+    109,
+    12
+   ],
+   [
+    147,
+    12,
+    20,
+    42,
+    127,
+    12
+   ]
+  ],
+  "ring": {
+   "cx": 128,
+   "cy": 88.5,
+   "ratio": 0.8,
+   "r0": 56,
+   "r1": 70
+  }
+ },
+ "a008a95ca283": {
+  "recipe": "patches",
+  "name": "carch04_1",
+  "size": "128x64",
+  "patches": [
+   [
+    64,
+    7,
+    10,
+    1
+   ]
+  ]
+ },
+ "1de017d9b32b": {
+  "recipe": "patches",
+  "name": "carch04_2",
+  "size": "128x64",
+  "patches": [
+   [
+    64,
+    7,
+    10,
+    1
+   ]
+  ]
+ },
+ "ff838c273ed4": {
+  "recipe": "patches",
+  "name": "vl_wall02_arc",
+  "size": "256x128",
+  "patches": [
+   [
+    128,
+    40,
+    12,
+    1
+   ]
+  ],
+  "red": true
+ },
+ "f639aff58be1": {
+  "recipe": "patches",
+  "name": "vl_wall02b_arc",
+  "size": "256x128",
+  "patches": [
+   [
+    128,
+    40,
+    12,
+    1
+   ]
+  ],
+  "red": true
+ },
+ "877820764264": {
+  "recipe": "patches",
+  "name": "warch05",
+  "size": "256x128",
+  "patches": [
+   [
+    128,
+    40,
+    12,
+    1
+   ]
+  ],
+  "red": true
+ },
+ "abfdb3a2db94": {
+  "recipe": "patches",
+  "name": "wceiling4",
+  "size": "192x192",
+  "patches": [
+   [
+    182,
+    31,
+    9,
+    0
+   ],
+   [
+    88,
+    121,
+    13,
+    0
+   ]
+  ],
+  "red": true
+ },
+ "624d925623dd": {
+  "recipe": "patches",
+  "name": "ceiling4",
+  "size": "192x192",
+  "patches": [
+   [
+    182,
+    30,
+    9,
+    0
+   ],
+   [
+    50,
+    103,
+    12,
+    0
+   ]
+  ]
+ },
+ "3508d12fd9d4": {
+  "recipe": "erase_paint",
+  "name": "enter01",
+  "size": "240x192",
+  "discs": [
+   [
+    122,
+    72,
+    15
+   ],
+   [
+    161,
+    94,
+    15
+   ],
+   [
+    180,
+    120,
+    15
+   ],
+   [
+    190,
+    150,
+    15
+   ],
+   [
+    6,
+    70,
+    15
+   ]
+  ],
+  "skull": "d9af223b8c88"
+ },
+ "a08d37c6088b": {
+  "recipe": "erase_paint",
+  "name": "exit01",
+  "size": "240x192",
+  "discs": [
+   [
+    122,
+    72,
+    15
+   ],
+   [
+    161,
+    94,
+    15
+   ],
+   [
+    180,
+    120,
+    15
+   ],
+   [
+    190,
+    150,
+    15
+   ],
+   [
+    6,
+    70,
+    15
+   ]
+  ],
+  "source": "3508d12fd9d4",
+  "skull": "d9af223b8c88"
+ },
+ "953a44e59928": {
+  "recipe": "erase_paint",
+  "name": "wenter01",
+  "size": "240x192",
+  "discs": [
+   [
+    122,
+    72,
+    15
+   ],
+   [
+    161,
+    94,
+    15
+   ],
+   [
+    180,
+    120,
+    15
+   ],
+   [
+    190,
+    150,
+    15
+   ],
+   [
+    6,
+    70,
+    15
+   ]
+  ],
+  "skull": "d9af223b8c88"
+ },
+ "bf02b4ce21c3": {
+  "recipe": "erase_paint",
+  "name": "wexit01",
+  "size": "240x192",
+  "discs": [
+   [
+    122,
+    72,
+    15
+   ],
+   [
+    161,
+    94,
+    15
+   ],
+   [
+    180,
+    120,
+    15
+   ],
+   [
+    190,
+    150,
+    15
+   ],
+   [
+    6,
+    70,
+    15
+   ]
+  ],
+  "source": "953a44e59928",
+  "skull": "d9af223b8c88"
+ },
+ "0c5086a43a01": {
+  "recipe": "erase_paint",
+  "name": "vault arch",
+  "size": "240x192",
+  "discs": [
+   [
+    122,
+    72,
+    15
+   ],
+   [
+    161,
+    94,
+    15
+   ],
+   [
+    180,
+    120,
+    15
+   ],
+   [
+    190,
+    150,
+    15
+   ],
+   [
+    6,
+    70,
+    15
+   ]
+  ],
+  "skull": "d9af223b8c88"
+ },
+ "9775c4799a74": {
+  "recipe": "erase_paint",
+  "name": "vault arch",
+  "size": "240x192",
+  "discs": [
+   [
+    122,
+    72,
+    15
+   ],
+   [
+    161,
+    94,
+    15
+   ],
+   [
+    180,
+    120,
+    15
+   ],
+   [
+    190,
+    150,
+    15
+   ],
+   [
+    6,
+    70,
+    15
+   ]
+  ],
+  "source": "0c5086a43a01",
+  "skull": "d9af223b8c88"
+ },
+ "35858e9b0f15": {
+  "name": "+0shoot",
+  "size": "48x48",
+  "recipe": "button",
+  "state": "on"
+ },
+ "63c9986704e7": {
+  "name": "+0SHOOT",
+  "size": "24x24",
+  "recipe": "button",
+  "state": "on"
+ },
+ "b1f763e342e5": {
+  "name": "+0shoot32",
+  "size": "32x32",
+  "recipe": "button",
+  "state": "on"
+ },
+ "ea0842463257": {
+  "name": "+1shoot",
+  "size": "48x48",
+  "recipe": "button",
+  "state": "on"
+ },
+ "6216416c4e44": {
+  "name": "+1SHOOT",
+  "size": "24x24",
+  "recipe": "button",
+  "state": "on"
+ },
+ "ddb57e500922": {
+  "name": "+1shoot32",
+  "size": "32x32",
+  "recipe": "button",
+  "state": "on"
+ },
+ "aa03b0bce645": {
+  "name": "+2shoot",
+  "size": "48x48",
+  "recipe": "button",
+  "state": "on"
+ },
+ "d0c42caabe2f": {
+  "name": "+2shoot32",
+  "size": "32x32",
+  "recipe": "button",
+  "state": "on"
+ },
+ "c7174aebf444": {
+  "name": "+3shoot",
+  "size": "48x48",
+  "recipe": "button",
+  "state": "on"
+ },
+ "c27d39d0b657": {
+  "name": "+3shoot32",
+  "size": "32x32",
+  "recipe": "button",
+  "state": "on"
+ },
+ "1322ff0d5dfd": {
+  "name": "+ashoot",
+  "size": "48x48",
+  "recipe": "button",
+  "state": "off"
+ },
+ "16b21128d36f": {
+  "name": "+ashoot32",
+  "size": "32x32",
+  "recipe": "button",
+  "state": "off"
+ },
+ "fe087c20355f": {
+  "name": "metalt1_1",
+  "size": "64x64",
+  "recipe": "clone",
+  "boxes": [
+   [
+    31,
+    24,
+    34,
+    34,
+    -1,
+    24,
+    "round"
+   ]
+  ]
+ },
+ "043c68426727": {
+  "recipe": "patches",
+  "name": "+0mtlsw",
+  "size": "32x64",
+  "patches": [
+   [
+    16,
+    14,
+    12,
+    1
+   ]
+  ]
+ },
+ "ac5540c624cf": {
+  "recipe": "patches",
+  "name": "+1mtlsw",
+  "size": "32x64",
+  "patches": [
+   [
+    16,
+    14,
+    12,
+    1
+   ]
+  ]
+ },
+ "7bb10cbc4c04": {
+  "recipe": "patches",
+  "name": "+2mtlsw",
+  "size": "32x64",
+  "patches": [
+   [
+    16,
+    14,
+    12,
+    1
+   ]
+  ]
+ },
+ "7edb8f3f7e69": {
+  "recipe": "patches",
+  "name": "+3mtlsw",
+  "size": "32x64",
+  "patches": [
+   [
+    16,
+    14,
+    12,
+    1
+   ]
+  ]
+ },
+ "6e49a0675862": {
+  "recipe": "patches",
+  "name": "+amtlsw",
+  "size": "32x64",
+  "patches": [
+   [
+    16,
+    14,
+    12,
+    1
+   ]
+  ]
+ },
+ "5057529c0d27": {
+  "recipe": "patches",
+  "name": "+0MTLSW",
+  "size": "16x32",
+  "patches": [
+   [
+    8,
+    7,
+    6,
+    1
+   ]
+  ]
+ },
+ "eea772110bad": {
+  "recipe": "uncross",
+  "name": "light3_6",
+  "size": "32x64"
+ },
+ "ef2cd3d962b5": {
+  "recipe": "uncross",
+  "name": "LIGHT3_6",
+  "size": "16x32"
+ },
+ "4e500636b741": {
+  "recipe": "uncross",
+  "name": "light3_7",
+  "size": "32x32"
+ },
+ "fae307c56e8e": {
+  "recipe": "uncross",
+  "name": "light3_7a",
+  "size": "32x32"
+ },
+ "a14ec2c5534a": {
+  "recipe": "transplant",
+  "name": "arch7",
+  "size": "256x192",
+  "moves": [
+   [
+    155,
+    92,
+    119,
+    68,
+    16,
+    -22
+   ],
+   [
+    155,
+    92,
+    4,
+    70,
+    9,
+    -22
+   ]
+  ]
+ },
+ "6de1049334b0": {
+  "recipe": "transplant",
+  "name": "arch1",
+  "size": "256x192",
+  "moves": [
+   [
+    155,
+    92,
+    119,
+    68,
+    16,
+    -22
+   ],
+   [
+    155,
+    92,
+    4,
+    70,
+    9,
+    -22
+   ]
+  ]
+ },
+ "972fa4acca2e": {
+  "recipe": "transplant",
+  "name": "church7",
+  "size": "192x192",
+  "moves": [
+   [
+    96,
+    92,
+    60,
+    67,
+    16,
+    -22
+   ]
+  ]
+ },
+ "a4d98f221398": {
+  "recipe": "flatfill",
+  "name": "carch02",
+  "size": "128x128",
+  "polys": [
+   [
+    [
+     0,
+     55
+    ],
+    [
+     17,
+     55
+    ],
+    [
+     21,
+     63
+    ],
+    [
+     16,
+     80
+    ],
+    [
+     0,
+     82
+    ]
+   ],
+   [
+    [
+     111,
+     55
+    ],
+    [
+     128,
+     55
+    ],
+    [
+     128,
+     82
+    ],
+    [
+     112,
+     80
+    ],
+    [
+     107,
+     63
+    ]
+   ]
+  ]
+ },
+ "4a79f6bcd57f": {
+  "recipe": "glyph_swap",
+  "name": "TF_Metal4_R",
+  "boxes": [
+   [
+    61,
+    2,
+    83,
+    32
+   ],
+   [
+    29,
+    34,
+    43,
+    55
+   ],
+   [
+    94,
+    34,
+    108,
+    55
+   ],
+   [
+    30,
+    66,
+    44,
+    87
+   ],
+   [
+    94,
+    66,
+    108,
+    87
+   ],
+   [
+    61,
+    99,
+    84,
+    127
+   ]
+  ],
+  "scale": 0.95
+ },
+ "796329fc02e2": {
+  "recipe": "glyph_swap",
+  "name": "TF_RuneMet2",
+  "boxes": [
+   [
+    44,
+    3,
+    62,
+    25
+   ],
+   [
+    14,
+    40,
+    33,
+    61
+   ]
+  ],
+  "scale": 0.95
+ },
+ "04b8d5b91c08": {
+  "recipe": "glyph_swap",
+  "name": "TF_RuneMet1",
+  "boxes": [
+   [
+    30,
+    5,
+    43,
+    24
+   ]
+  ],
+  "scale": 0.95
+ },
+ "a959b5e2c34e": {
+  "recipe": "glyph_swap",
+  "name": "TF_RuneMet1b",
+  "boxes": [
+   [
+    30,
+    5,
+    43,
+    24
+   ]
+  ],
+  "scale": 0.95
+ },
+ "359b21020f2e": {
+  "recipe": "glyph_swap",
+  "name": "{TF_Banner3",
+  "boxes": [
+   [
+    17,
+    6,
+    47,
+    41
+   ]
+  ],
+  "dark": 0.8,
+  "scale": 0.95
+ },
+ "e61ece820b70": {
+  "recipe": "button",
+  "name": "+0melee",
+  "size": "48x48",
+  "state": "on"
+ },
+ "d947d4a2667c": {
+  "recipe": "button",
+  "name": "+1melee",
+  "size": "48x48",
+  "state": "on"
+ },
+ "9b61f8e5cbeb": {
+  "recipe": "button",
+  "name": "+2melee",
+  "size": "48x48",
+  "state": "on"
+ },
+ "8d8167c2feb1": {
+  "recipe": "button",
+  "name": "+3melee",
+  "size": "48x48",
+  "state": "on"
+ },
+ "07e08f4c8612": {
+  "recipe": "button",
+  "name": "+amelee",
+  "size": "48x48",
+  "state": "off"
+ },
+ "0d10eec37f21": {
+  "recipe": "door_emblem",
+  "name": "mg_adoor02_2",
+  "size": "128x192"
+ },
+ "ab4f1cde17b1": {
+  "recipe": "deblood",
+  "name": "mg_door03_2",
+  "size": "128x192",
+  "colour": [
+   90,
+   10,
+   8
+  ],
+  "period": [
+   16,
+   16
+  ]
+ },
+ "bb0bf6eb4369": {
+  "recipe": "uncross",
+  "name": "rn_light3_6",
+  "size": "32x64"
+ },
+ "4d5dd37062e6": {
+  "recipe": "uncross",
+  "name": "rn_light3_7",
+  "size": "32x32"
+ },
+ "f71e327f53df": {
+  "recipe": "clone",
+  "name": "METALT1_1",
+  "size": "32x32",
+  "boxes": [
+   [
+    15,
+    12,
+    17,
+    17,
+    -1,
+    12,
+    "round"
+   ]
+  ]
+ },
+ "ff25c77ad81e": {
+  "recipe": "transplant",
+  "name": "bodies1_3",
+  "size": "64x128",
+  "moves": [
+   [
+    48,
+    112,
+    14,
+    111,
+    14,
+    0
+   ]
+  ]
+ },
+ "2cdf0cb3d5d8": {
+  "recipe": "transplant",
+  "name": "bodiesa2_4",
+  "size": "64x128",
+  "moves": [
+   [
+    50,
+    18,
+    25,
+    18,
+    12,
+    0
+   ],
+   [
+    50,
+    20,
+    34,
+    16,
+    10,
+    0
+   ]
+  ]
+ },
+ "b62b33cd1e0e": {
+  "recipe": "clone",
+  "name": "mg_window1",
+  "size": "256x192",
+  "boxes": [
+   [
+    91,
+    18,
+    20,
+    42,
+    109,
+    18
+   ],
+   [
+    147,
+    18,
+    20,
+    42,
+    127,
+    18
+   ]
+  ],
+  "ring": {
+   "cx": 128,
+   "cy": 98.5,
+   "ratio": 0.78,
+   "r0": 56,
+   "r1": 70
+  }
+ },
+ "694765818de6": {
+  "recipe": "clone",
+  "name": "smwpwin1",
+  "size": "256x192",
+  "boxes": [
+   [
+    91,
+    18,
+    20,
+    42,
+    109,
+    18
+   ],
+   [
+    147,
+    18,
+    20,
+    42,
+    127,
+    18
+   ]
+  ],
+  "ring": {
+   "cx": 128,
+   "cy": 99.5,
+   "ratio": 0.76,
+   "r0": 56,
+   "r1": 70,
+   "red_r1": 79,
+   "red_r0": 52
+  }
+ },
+ "b893118ca2cf": {
+  "recipe": "door_emblem",
+  "name": "door02_2",
+  "size": "128x192"
+ },
+ "d9caead7cefd": {
+  "recipe": "clone",
+  "name": "church2",
+  "size": "128x128",
+  "boxes": [
+   [
+    67,
+    0,
+    55,
+    62,
+    67,
+    64
+   ],
+   [
+    80,
+    30,
+    6,
+    30,
+    63,
+    70
+   ],
+   [
+    80,
+    30,
+    6,
+    30,
+    63,
+    96
+   ]
+  ],
+  "logos": [
+   [
+    93,
+    95,
+    40
+   ]
+  ],
+  "feather": 2
+ },
+ "81af116b2373": {
+  "recipe": "clone",
+  "name": "vl_grave1_1",
+  "size": "64x96",
+  "boxes": [
+   [
+    38,
+    50,
+    22,
+    30,
+    8,
+    49
+   ],
+   [
+    40,
+    52,
+    22,
+    20,
+    39,
+    3
+   ]
+  ],
+  "logos": [
+   [
+    50,
+    13,
+    16
+   ],
+   [
+    19,
+    63,
+    16
+   ]
+  ],
+  "depth": 0.4
+ },
+ "52c5e9c8e58b": {
+  "recipe": "patches",
+  "name": "churchflr",
+  "size": "192x192",
+  "patches": [
+   [
+    182,
+    31,
+    9,
+    0
+   ]
+  ]
+ },
+ "353015fe24a2": {
+  "recipe": "ops",
+  "name": "mural1_1",
+  "size": "256x256",
+  "ops": [
+   [
+    "clone",
+    196,
+    131,
+    52,
+    57,
+    196,
+    196,
+    0
+   ],
+   [
+    "flat",
+    [
+     [
+      199,
+      57
+     ],
+     [
+      246,
+      57
+     ],
+     [
+      246,
+      123
+     ],
+     [
+      199,
+      123
+     ]
+    ],
+    [
+     [
+      30,
+      30,
+      34
+     ],
+     5
+    ]
+   ],
+   [
+    "logo",
+    222,
+    90,
+    40,
+    0.6
+   ]
+  ]
+ },
+ "77f0da177b20": {
+  "recipe": "erase_paint",
+  "name": "mg_enter01",
+  "size": "256x256",
+  "discs": [
+   [
+    79,
+    62,
+    12
+   ],
+   [
+    56,
+    77,
+    11
+   ],
+   [
+    39,
+    98,
+    11
+   ],
+   [
+    33,
+    124,
+    12
+   ],
+   [
+    177,
+    62,
+    12
+   ],
+   [
+    200,
+    77,
+    11
+   ],
+   [
+    217,
+    98,
+    11
+   ],
+   [
+    223,
+    124,
+    12
+   ]
+  ],
+  "skull": "d9af223b8c88",
+  "bull": [
+   0.72,
+   82.3,
+   6.9
+  ]
+ },
+ "286ac04a9df9": {
+  "recipe": "erase_paint",
+  "name": "mg_exit01",
+  "size": "256x256",
+  "discs": [
+   [
+    79,
+    62,
+    12
+   ],
+   [
+    56,
+    77,
+    11
+   ],
+   [
+    39,
+    98,
+    11
+   ],
+   [
+    33,
+    124,
+    12
+   ],
+   [
+    177,
+    62,
+    12
+   ],
+   [
+    200,
+    77,
+    11
+   ],
+   [
+    217,
+    98,
+    11
+   ],
+   [
+    223,
+    124,
+    12
+   ]
+  ],
+  "source": "77f0da177b20",
+  "skull": "d9af223b8c88",
+  "bull": [
+   0.72,
+   82.3,
+   6.9
+  ]
+ },
+ "2b69647746a2": {
+  "recipe": "hbar",
+  "name": "sphere.mdl skin4",
+  "size": "168x92",
+  "rows": [
+   38,
+   49
+  ],
+  "keep": [
+   [
+    36,
+    47
+   ],
+   [
+    120,
+    131
+   ]
+  ]
+ },
+ "bfce078387d7": {
+  "recipe": "hbar",
+  "name": "sphere.mdl skin5",
+  "size": "168x92",
+  "rows": [
+   38,
+   49
+  ],
+  "keep": [
+   [
+    36,
+    47
+   ],
+   [
+    120,
+    131
+   ]
+  ]
+ },
+ "e11dd9dd5e8b": {
+  "recipe": "hbar",
+  "name": "sphere.mdl skin6",
+  "size": "168x92",
+  "rows": [
+   38,
+   49
+  ],
+  "keep": [
+   [
+    36,
+    47
+   ],
+   [
+    120,
+    131
+   ]
+  ]
+ },
+ "8f660fdaa002": {
+  "recipe": "hbar",
+  "name": "sphere.mdl skin7",
+  "size": "168x92",
+  "rows": [
+   38,
+   49
+  ],
+  "keep": [
+   [
+    36,
+    47
+   ],
+   [
+    120,
+    131
+   ]
+  ]
+ },
+ "731ca4516f94": {
+  "recipe": "deblood",
+  "name": "bodies2_2",
+  "size": "64x128",
+  "box": [
+   [
+    0,
+    0,
+    64,
+    34
+   ],
+   [
+    40,
+    64,
+    62,
+    86
+   ]
+  ]
+ },
+ "07b64c35a320": {
+  "recipe": "deblood",
+  "name": "bodies2_1",
+  "size": "64x128",
+  "box": [
+   [
+    32,
+    96,
+    64,
+    126
+   ],
+   [
+    2,
+    66,
+    23,
+    90
+   ]
+  ]
+ },
+ "a3d28a0d49e5": {
+  "recipe": "follow",
+  "name": "BODIESA2_4",
+  "size": "16x32",
+  "source": "2cdf0cb3d5d8"
+ },
+ "0fe9e9e6a115": {
+  "recipe": "follow",
+  "name": "BODIESA2_1",
+  "size": "16x32",
+  "source": "07b64c35a320"
+ },
+ "17103457441a": {
+  "recipe": "medallion",
+  "name": "mg_cwall1_1u",
+  "size": "256x256",
+  "cx": 127.5,
+  "cy": 127.5,
+  "r_max": 117,
+  "r_out": 121,
+  "period": 40,
+  "logo": 204,
+  "note": "winged figure (Jesus) removed, rings rebuilt, big Quake logo raised in the figure's white stone"
+ },
+ "2164baa304be": {
+  "name": "+0button_rs",
+  "size": "64x64",
+  "recipe": "sub",
+  "box": [
+   0,
+   0,
+   48,
+   48
+  ],
+  "inner": {
+   "recipe": "button",
+   "state": "on"
+  },
+  "note": "Honey: recoloured base-game button switch (pentagram/cross), padded to 64x64; same procedural button as the base game"
+ },
+ "f31a4c537297": {
+  "name": "+0shoot_rs",
+  "size": "64x64",
+  "recipe": "sub",
+  "box": [
+   0,
+   0,
+   48,
+   48
+  ],
+  "inner": {
+   "recipe": "button",
+   "state": "on"
+  },
+  "note": "Honey: recoloured base-game shoot switch (pentagram/cross), padded to 64x64; same procedural button as the base game"
+ },
+ "529a7190939e": {
+  "name": "+1button_rs",
+  "size": "64x64",
+  "recipe": "sub",
+  "box": [
+   0,
+   0,
+   48,
+   48
+  ],
+  "inner": {
+   "recipe": "button",
+   "state": "on"
+  },
+  "note": "Honey: recoloured base-game button switch (pentagram/cross), padded to 64x64; same procedural button as the base game"
+ },
+ "75bbc3c6dcce": {
+  "name": "+1shoot_rs",
+  "size": "64x64",
+  "recipe": "sub",
+  "box": [
+   0,
+   0,
+   48,
+   48
+  ],
+  "inner": {
+   "recipe": "button",
+   "state": "on"
+  },
+  "note": "Honey: recoloured base-game shoot switch (pentagram/cross), padded to 64x64; same procedural button as the base game"
+ },
+ "0c54b73375eb": {
+  "name": "+2button_rs",
+  "size": "64x64",
+  "recipe": "sub",
+  "box": [
+   0,
+   0,
+   48,
+   48
+  ],
+  "inner": {
+   "recipe": "button",
+   "state": "on"
+  },
+  "note": "Honey: recoloured base-game button switch (pentagram/cross), padded to 64x64; same procedural button as the base game"
+ },
+ "1acb094290df": {
+  "name": "+2shoot_rs",
+  "size": "64x64",
+  "recipe": "sub",
+  "box": [
+   0,
+   0,
+   48,
+   48
+  ],
+  "inner": {
+   "recipe": "button",
+   "state": "on"
+  },
+  "note": "Honey: recoloured base-game shoot switch (pentagram/cross), padded to 64x64; same procedural button as the base game"
+ },
+ "6c340ff8ec7d": {
+  "name": "+3button_rs",
+  "size": "64x64",
+  "recipe": "sub",
+  "box": [
+   0,
+   0,
+   48,
+   48
+  ],
+  "inner": {
+   "recipe": "button",
+   "state": "on"
+  },
+  "note": "Honey: recoloured base-game button switch (pentagram/cross), padded to 64x64; same procedural button as the base game"
+ },
+ "838131f53f3b": {
+  "name": "+3shoot_rs",
+  "size": "64x64",
+  "recipe": "sub",
+  "box": [
+   0,
+   0,
+   48,
+   48
+  ],
+  "inner": {
+   "recipe": "button",
+   "state": "on"
+  },
+  "note": "Honey: recoloured base-game shoot switch (pentagram/cross), padded to 64x64; same procedural button as the base game"
+ },
+ "0b96e4f5f93f": {
+  "name": "+abutton_rs",
+  "size": "64x64",
+  "recipe": "sub",
+  "box": [
+   0,
+   0,
+   48,
+   48
+  ],
+  "inner": {
+   "recipe": "button",
+   "state": "off"
+  },
+  "note": "Honey: recoloured base-game button switch (pentagram/cross), padded to 64x64; same procedural button as the base game"
+ },
+ "a7655a650c9e": {
+  "name": "+ashoot_rs",
+  "size": "64x64",
+  "recipe": "sub",
+  "box": [
+   0,
+   0,
+   48,
+   48
+  ],
+  "inner": {
+   "recipe": "button",
+   "state": "off"
+  },
+  "note": "Honey: recoloured base-game shoot switch (pentagram/cross), padded to 64x64; same procedural button as the base game"
+ },
+ "e845a85f3db9": {
+  "name": "adoor02_2_rs",
+  "size": "128x256",
+  "recipe": "sub",
+  "box": [
+   0,
+   0,
+   128,
+   192
+  ],
+  "inner": {
+   "recipe": "door_emblem"
+  },
+  "note": "Honey: recoloured adoor02_2 (emblem with a small cross), padded to 128x256; same fix as the base game"
+ },
+ "7721b3176b7e": {
+  "name": "gate1",
+  "size": "64x64",
+  "recipe": "strokes_logo",
+  "box": [
+   4,
+   4,
+   60,
+   60
+  ],
+  "logo": 0.86,
+  "alpha": 0.85,
+  "note": "Terra terra7: pentagram in a circle painted on a red panel -> Quake logo in the same paint"
+ },
+ "f787a21b5618": {
+  "name": "crelief1",
+  "size": "128x256",
+  "recipe": "niche",
+  "cx": 64.0,
+  "half": 44.0,
+  "spring": 64.0,
+  "apex": 27.0,
+  "bottom": 217,
+  "band": [
+   28,
+   224,
+   100,
+   242
+  ],
+  "logo": 96,
+  "logo_cy": 128,
+  "note": "Honey: robed bearded saint (reads as Jesus) removed from the niche, big Quake logo raised in its stone; crosses on the pedestal smoothed"
+ },
+ "f235fc8beca7": {
+  "name": "crelief2",
+  "size": "128x256",
+  "recipe": "shrine",
+  "wall_rows": 24,
+  "bricks": [
+   46,
+   8,
+   82,
+   23
+  ],
+  "bridge": [
+   57,
+   23,
+   72,
+   30
+  ],
+  "logo_panel": [
+   40,
+   128,
+   87,
+   170
+  ],
+  "plain": [
+   42,
+   208,
+   86,
+   240
+  ],
+  "panels": [
+   [
+    41,
+    84,
+    87,
+    108
+   ],
+   [
+    40,
+    128,
+    87,
+    170
+   ]
+  ],
+  "logo": [
+   44,
+   129,
+   40
+  ],
+  "note": "Honey saint.bsp: shrine with a cross on top and religious reliefs (a scene, an angel): cross replaced by bricks, reliefs by plain panels, Quake logo raised in one"
+ }
+}

@@ -1,0 +1,1736 @@
+--- a/quakec/client.qc
++++ b/quakec/client.qc
+@@ -52,6 +52,8 @@
+  
+ void() SetChangeParms =
+ {
++	InvulnDisplayOff (self);
++
+     if(reset_flag)
+     {
+         setspawnparms(self);
+@@ -326,16 +328,16 @@
+ 			if (other.fired_weapon == 0 && world.model == "maps/e1m1.bsp")
+ 			{
+ 				msg_entity = other;
+-				WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-				WriteString(MSG_ONE, "ACH_PACIFIST"); // emphasis on "fist", I guess.
++				if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++				if (achievements_on) WriteString(MSG_ONE, "ACH_PACIFIST"); // emphasis on "fist", I guess.
+ 			}
+ 			
+ 			// [NDS] haleyjd: achieve if completed E4M6 Nightmare without taking damage
+ 			if (other.took_damage == 0 && world.model == "maps/e4m6.bsp")
+ 			{
+ 				msg_entity = other;
+-				WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-				WriteString(MSG_ONE, "ACH_PAINLESS_MAZE"); // emphasis on "fist", I guess.
++				if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++				if (achievements_on) WriteString(MSG_ONE, "ACH_PAINLESS_MAZE"); // emphasis on "fist", I guess.
+ 			}
+ 		}
+ 		
+@@ -346,44 +348,44 @@
+ 
+ 	if (campaign && world.model == "maps/e1m7.bsp")
+ 	{
+-		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ALL, "ACH_COMPLETE_E1M7");
++		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ALL, "ACH_COMPLETE_E1M7");
+ 	}
+ 	else if (campaign && world.model == "maps/e2m6.bsp")
+ 	{
+-		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ALL, "ACH_COMPLETE_E2M6");
++		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ALL, "ACH_COMPLETE_E2M6");
+ 	}
+ 	else if (campaign && world.model == "maps/e3m6.bsp")
+ 	{
+-		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ALL, "ACH_COMPLETE_E3M6");
++		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ALL, "ACH_COMPLETE_E3M6");
+ 	}
+ 	else if (campaign && world.model == "maps/e4m7.bsp")
+ 	{
+-		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ALL, "ACH_COMPLETE_E4M7");
++		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ALL, "ACH_COMPLETE_E4M7");
+ 	}
+ 
+ 	if (world.model == "maps/e1m4.bsp" && nextmap == "e1m8")
+ 	{
+-		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ALL, "ACH_FIND_E1M8");	
++		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ALL, "ACH_FIND_E1M8");	
+ 	}
+ 	else if (world.model == "maps/e2m3.bsp" && nextmap == "e2m7")
+ 	{
+-		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ALL, "ACH_FIND_E2M7");
++		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ALL, "ACH_FIND_E2M7");
+ 	}
+ 	else if (world.model == "maps/e3m4.bsp" && nextmap == "e3m7")
+ 	{
+-		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ALL, "ACH_FIND_E3M7");
++		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ALL, "ACH_FIND_E3M7");
+ 	}
+ 	else if (world.model == "maps/e4m5.bsp" && nextmap == "e4m8")
+ 	{
+-		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ALL, "ACH_FIND_E4M8");
++		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ALL, "ACH_FIND_E4M8");
+ 	}
+ 
+ };
+@@ -700,6 +702,8 @@
+ void() PutClientInServer =
+ {
+ 	local	entity spot;
++
++	self.invuln_display = FALSE;
+ 
+ 	self.classname = "player";
+ 	if (skill == 3 && !deathmatch)
+@@ -1189,6 +1193,8 @@
+ */
+ void() PlayerPreThink =
+ {
++	InvulnDisplayOff (self);
++
+ 	if (intermission_running)
+ 	{
+ 		IntermissionThink ();	// otherwise a button could be missed between
+@@ -1312,7 +1318,8 @@
+ 		
+ 		if (self.invincible_finished < time)
+ 		{	// just stopped
+-			self.items = self.items - IT_INVULNERABILITY;
++			self.items = self.items - (self.items & IT_INVULNERABILITY);
++			InvulnDisplayOff (self);
+ 			self.invincible_time = 0;
+ 			self.invincible_finished = 0;
+ 		}
+@@ -1458,6 +1465,7 @@
+ 
+ 	CheckPowerups();
+ 	CheckHealthRot();
++	InvulnDisplayOn (self);
+ };
+ 
+ /*
+@@ -1676,8 +1684,8 @@
+ 						if (attacker.invincible_finished)
+ 						{
+ 							msg_entity = attacker;
+-							WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-							WriteString(MSG_ONE, "ACH_SURVIVE_DISCHARGE");
++							if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++							if (achievements_on) WriteString(MSG_ONE, "ACH_SURVIVE_DISCHARGE");
+ 						}
+ 					}
+ 					else
+--- a/quakec/combat.qc
++++ b/quakec/combat.qc
+@@ -113,8 +113,8 @@
+ 		
+ 		if (attacker != self && attacker.flags & FL_MONSTER)
+ 		{
+-			WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-			WriteString(MSG_ALL, "ACH_FRIENDLY_FIRE");
++			if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++			if (achievements_on) WriteString(MSG_ALL, "ACH_FRIENDLY_FIRE");
+ 		}
+ 	}
+ 
+@@ -168,7 +168,10 @@
+ 		damage = damage * 4;
+ 
+ 	// save damage based on the target's armor level
+-	save = ceil(targ.armortype*damage);
++	if (targ.invincible_finished >= time)
++		save = 0;
++	else
++		save = ceil(targ.armortype*damage);
+ 
+ 	if (save >= targ.armorvalue)
+ 	{
+@@ -210,6 +213,7 @@
+ 			self.invincible_sound = time + 2;
+ 		}
+ 	
++		InvulnDisplayOn (targ);
+ 		return;
+ 	}
+ 
+--- /dev/null
++++ b/quakec/invuln.qc
+@@ -0,0 +1,60 @@
++/*
++==============================================================================
++
++INVULNERABILITY (Quake 1 Sacrilege and Occult Removal)
++
++The engine shows 666 in the armor counter, a pentagram icon and a red screen
++tint whenever IT_INVULNERABILITY is in a player's items. To avoid all of
++that, the powerup never sets IT_INVULNERABILITY; invincible_finished alone
++makes the player invulnerable.
++
++To show 999 instead, armorvalue holds 999 only between the end of
++PlayerPostThink and the start of the next PlayerPreThink, which is when the
++engine sends stats to the client. The real armor is kept in
++invuln_real_armor. Anything that needs the real value while the display may
++be on calls InvulnDisplayOff first.
++
++==============================================================================
++*/
++
++float INVULN_DISPLAY_ARMOR = 999;
++
++.float invuln_display;		// TRUE while armorvalue holds the display value
++.float invuln_real_armor;	// the player's real armor while it does
++
++void(entity p) InvulnDisplayOff =
++{
++	if (!p.invuln_display)
++		return;
++
++	p.armorvalue = p.invuln_real_armor;
++	p.invuln_display = FALSE;
++};
++
++void(entity p) InvulnDisplayOn =
++{
++	if (p.invuln_display)
++		return;
++
++	if (p.invincible_finished <= time)
++		return;
++
++	p.invuln_real_armor = p.armorvalue;
++	p.armorvalue = INVULN_DISPLAY_ARMOR;
++	p.invuln_display = TRUE;
++};
++
++/*
++==============================================================================
++
++STEAM ACHIEVEMENTS (Quake 1 Sacrilege and Occult Removal)
++
++Every achievement the game code grants is behind "if (achievements_on)". It is
++0, so achievements are off: some of their Steam icons show a pentagram. When
++the player turns achievements on, the installer sets it to 1 in the installed
++progs.dat. nosave: a saved game never brings back an old setting.
++
++==============================================================================
++*/
++
++nosave float achievements_on;
+--- a/quakec/itemnames.qc
++++ b/quakec/itemnames.qc
+@@ -72,7 +72,7 @@
+ 		case IT_INVISIBILITY:
+ 			return "Ring of Shadows";
+ 		case IT_INVULNERABILITY:
+-			return "Pentagram of Protection";
++			return "Invulnerability";
+ 		case IT_SUIT:
+ 			return "Biohazard Suit";
+ 		case IT_QUAD:
+--- a/quakec/items.qc
++++ b/quakec/items.qc
+@@ -266,6 +266,9 @@
+ 		value = 200;
+ 		bit = IT_ARMOR3;
+ 	}
++
++	InvulnDisplayOff (other);
++
+ 
+ 	if (other.armortype*other.armorvalue >= type*value)
+ 		return;
+@@ -1191,6 +1194,8 @@
+ 	
+ 	if (self.classname == "item_artifact_invulnerability")
+ 	{
++		// never give the engine flag: it draws 666 and a pentagram on the HUD
++		other.items = other.items - (other.items & IT_INVULNERABILITY);
+ 		other.invincible_time = 1;
+ 		other.invincible_finished = time + 30;
+ 	}
+--- a/quakec/monsters/shambler.qc
++++ b/quakec/monsters/shambler.qc
+@@ -317,16 +317,16 @@
+ 	if (damage >= self.health && attacker.classname == "player" && attacker.weapon == IT_AXE)
+ 	{
+ 		msg_entity = attacker;
+-		WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ONE, "ACH_CLOSE_SHAVE");
++		if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ONE, "ACH_CLOSE_SHAVE");
+ 	}
+ 
+     // overload frags field for shambler dance achievement
+     if (damage >= self.health && attacker.classname == "player" && self.frags == 0)
+     {
+     	msg_entity = attacker;
+-        WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-        WriteString(MSG_ONE, "ACH_SHAMBLER_DANCE");
++        if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++        if (achievements_on) WriteString(MSG_ONE, "ACH_SHAMBLER_DANCE");
+     }
+ 
+ 	if (self.health <= 0)
+--- a/quakec/monsters/shub.qc
++++ b/quakec/monsters/shub.qc
+@@ -180,12 +180,12 @@
+ 
+ 	if (campaign && world.model == "maps/end.bsp")
+ 	{
+-		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ALL, "ACH_DEFEAT_SHUB");
++		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ALL, "ACH_DEFEAT_SHUB");
+  		if (skill == 3)
+  		{
+-	 		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-	 		WriteString(MSG_ALL, "ACH_DEFEAT_SHUB_NIGHTMARE"); 			
++	 		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++	 		if (achievements_on) WriteString(MSG_ALL, "ACH_DEFEAT_SHUB_NIGHTMARE"); 			
+  		}
+ 	}
+ };
+--- a/quakec/player.qc
++++ b/quakec/player.qc
+@@ -587,6 +587,7 @@
+ 	
+ 	self.items = self.items - (self.items & ( IT_INVISIBILITY | IT_INVULNERABILITY | IT_SUIT | IT_QUAD ) );
+ 	self.invisible_finished = 0;	// don't die as eyes
++	InvulnDisplayOff (self);
+ 	self.invincible_finished = 0;
+ 	self.super_damage_finished = 0;
+ 	self.radsuit_finished = 0;
+--- a/quakec/progs.src
++++ b/quakec/progs.src
+@@ -1,6 +1,7 @@
+ ../progs.dat
+ 
+ defs.qc
++invuln.qc
+ subs.qc
+ fight.qc
+ ai.qc
+--- a/quakec/triggers.qc
++++ b/quakec/triggers.qc
+@@ -60,8 +60,8 @@
+ 		WriteByte (MSG_ALL, SVC_FOUNDSECRET);
+ 		
+ 		msg_entity = self.enemy;
+-		WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ONE, "ACH_FIND_SECRET");
++		if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ONE, "ACH_FIND_SECRET");
+ 	}
+ 
+ 	if (self.noise != string_null)
+@@ -90,8 +90,8 @@
+ 	if (activator.classname == "player" && world.model == "maps/e2m3.bsp" && self.message == "$map_dopefish")
+ 	{
+ 		msg_entity = activator;
+-		WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ONE, "ACH_FIND_DOPEFISH");
++		if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ONE, "ACH_FIND_DOPEFISH");
+ 	}
+ };
+ 
+--- a/quakec_ctf/client.qc
++++ b/quakec_ctf/client.qc
+@@ -84,6 +84,8 @@
+ 
+ void() SetChangeParms =
+ {
++	InvulnDisplayOff (self);
++
+   if (self.health <= 0)
+   {
+     parm14 = self.statstate;
+@@ -577,6 +579,8 @@
+ void() PutClientInServer =
+ {
+   local entity spot;
++
++	self.invuln_display = FALSE;
+ 
+   serverflags = 0; // make sure it's clear
+ 
+@@ -994,6 +998,8 @@
+ */
+ void() PlayerPreThink =
+ {
++	InvulnDisplayOff (self);
++
+   local float mspeed, aspeed;
+   local float r;
+   local string  s;
+@@ -1186,7 +1192,8 @@
+     
+     if (self.invincible_finished < time)
+     { // just stopped
+-      self.items = self.items - IT_INVULNERABILITY;
++      self.items = self.items - (self.items & IT_INVULNERABILITY);
++      InvulnDisplayOff (self);
+       self.invincible_time = 0;
+       self.invincible_finished = 0;
+     }
+@@ -1318,6 +1325,7 @@
+     self.jump_flag = self.velocity_z;
+ 
+   CheckPowerups ();
++  InvulnDisplayOn (self);
+ 
+ };
+ 
+@@ -1772,8 +1780,8 @@
+             if (attacker.invincible_finished)
+             {
+               msg_entity = attacker;
+-              WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-              WriteString(MSG_ONE, "ACH_SURVIVE_DISCHARGE");
++              if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++              if (achievements_on) WriteString(MSG_ONE, "ACH_SURVIVE_DISCHARGE");
+             }
+           }
+           else
+--- a/quakec_ctf/combat.qc
++++ b/quakec_ctf/combat.qc
+@@ -166,7 +166,10 @@
+ // TeamArmorDam returns true iff the attacker can damage the target's armor
+ 
+   if (TeamArmorDam(targ, inflictor, attacker, damage))
+-    save = ceil(targ.armortype*damage);
++    if (targ.invincible_finished >= time)
++    	save = 0;
++    else
++    	save = ceil(targ.armortype*damage);
+   else
+     save = 0;
+ 
+--- /dev/null
++++ b/quakec_ctf/invuln.qc
+@@ -0,0 +1,60 @@
++/*
++==============================================================================
++
++INVULNERABILITY (Quake 1 Sacrilege and Occult Removal)
++
++The engine shows 666 in the armor counter, a pentagram icon and a red screen
++tint whenever IT_INVULNERABILITY is in a player's items. To avoid all of
++that, the powerup never sets IT_INVULNERABILITY; invincible_finished alone
++makes the player invulnerable.
++
++To show 999 instead, armorvalue holds 999 only between the end of
++PlayerPostThink and the start of the next PlayerPreThink, which is when the
++engine sends stats to the client. The real armor is kept in
++invuln_real_armor. Anything that needs the real value while the display may
++be on calls InvulnDisplayOff first.
++
++==============================================================================
++*/
++
++float INVULN_DISPLAY_ARMOR = 999;
++
++.float invuln_display;		// TRUE while armorvalue holds the display value
++.float invuln_real_armor;	// the player's real armor while it does
++
++void(entity p) InvulnDisplayOff =
++{
++	if (!p.invuln_display)
++		return;
++
++	p.armorvalue = p.invuln_real_armor;
++	p.invuln_display = FALSE;
++};
++
++void(entity p) InvulnDisplayOn =
++{
++	if (p.invuln_display)
++		return;
++
++	if (p.invincible_finished <= time)
++		return;
++
++	p.invuln_real_armor = p.armorvalue;
++	p.armorvalue = INVULN_DISPLAY_ARMOR;
++	p.invuln_display = TRUE;
++};
++
++/*
++==============================================================================
++
++STEAM ACHIEVEMENTS (Quake 1 Sacrilege and Occult Removal)
++
++Every achievement the game code grants is behind "if (achievements_on)". It is
++0, so achievements are off: some of their Steam icons show a pentagram. When
++the player turns achievements on, the installer sets it to 1 in the installed
++progs.dat. nosave: a saved game never brings back an old setting.
++
++==============================================================================
++*/
++
++nosave float achievements_on;
+--- a/quakec_ctf/itemnames.qc
++++ b/quakec_ctf/itemnames.qc
+@@ -72,7 +72,7 @@
+     case IT_INVISIBILITY:
+       return "Ring of Shadows";
+     case IT_INVULNERABILITY:
+-      return "Pentagram of Protection";
++      return "Invulnerability";
+     case IT_SUIT:
+       return "Biohazard Suit";
+     case IT_QUAD:
+--- a/quakec_ctf/items.qc
++++ b/quakec_ctf/items.qc
+@@ -292,6 +292,9 @@
+     value = 200;
+     bit = IT_ARMOR3;
+   }
++
++  InvulnDisplayOff (other);
++
+ 
+   if (other.armortype*other.armorvalue >= type*value)
+     return;
+@@ -1232,6 +1235,8 @@
+   
+   if (self.classname == "item_artifact_invulnerability")
+   {
++    // never give the engine flag: it draws 666 and a pentagram on the HUD
++    other.items = other.items - (other.items & IT_INVULNERABILITY);
+     other.invincible_time = 1;
+     other.invincible_finished = time + 30;
+   }
+--- a/quakec_ctf/player.qc
++++ b/quakec_ctf/player.qc
+@@ -625,6 +625,7 @@
+   
+   self.items = self.items - (self.items & ( IT_INVISIBILITY | IT_INVULNERABILITY | IT_SUIT | IT_QUAD ) );
+   self.invisible_finished = 0;  // don't die as eyes
++  InvulnDisplayOff (self);
+   self.invincible_finished = 0;
+   self.super_damage_finished = 0;
+   self.radsuit_finished = 0;
+--- a/quakec_ctf/progs.src
++++ b/quakec_ctf/progs.src
+@@ -1,6 +1,7 @@
+ ../qsrc/ctf/progs.dat
+ 
+ defs.qc
++invuln.qc
+ log.qc			// Console logging of game actions
+ teamplay.qc     // Compile the teamplay file
+ ctfgame.qc		// vote exit stuff
+--- a/quakec_hipnotic/client.qc
++++ b/quakec_hipnotic/client.qc
+@@ -52,6 +52,8 @@
+ 
+ void() SetChangeParms =
+ {
++	InvulnDisplayOff (self);
++
+ 	if (self.health <= 0 || deathmatch)
+ 	{
+ 		SetNewParms ();
+@@ -366,12 +368,12 @@
+ 
+ 			if (campaign && world.model == "maps/hipend.bsp")
+ 			{
+-				WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-				WriteString(MSG_ALL, "ACH_COMPLETE_HIPEND");
++				if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++				if (achievements_on) WriteString(MSG_ALL, "ACH_COMPLETE_HIPEND");
+ 		 		if (skill == 3)
+ 		 		{
+-			 		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-			 		WriteString(MSG_ALL, "ACH_COMPLETE_HIPEND_NIGHTMARE"); 			
++			 		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++			 		if (achievements_on) WriteString(MSG_ALL, "ACH_COMPLETE_HIPEND_NIGHTMARE"); 			
+ 		 		}
+ 			}
+ 			
+@@ -480,29 +482,29 @@
+ 
+ 	if (campaign && world.model == "maps/hip1m4.bsp")
+ 	{
+-		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ALL, "ACH_COMPLETE_HIP1M4");
++		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ALL, "ACH_COMPLETE_HIP1M4");
+ 	}
+ 	else if (campaign && world.model == "maps/hip2m5.bsp")
+ 	{
+-		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ALL, "ACH_COMPLETE_HIP2M5");
++		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ALL, "ACH_COMPLETE_HIP2M5");
+ 	}
+ 	
+ 	if (world.model == "maps/hip1m2.bsp" && nextmap == "hip1m5")
+ 	{
+-		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ALL, "ACH_FIND_HIP1M5");
++		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ALL, "ACH_FIND_HIP1M5");
+ 	}
+ 	else if (world.model == "maps/hip2m1.bsp" && nextmap == "hip2m6")
+ 	{
+-		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ALL, "ACH_FIND_HIP2M6");
++		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ALL, "ACH_FIND_HIP2M6");
+ 	}
+ 	else if (world.model == "maps/hip3m3.bsp" && nextmap == "hipdm1")
+ 	{
+-		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ALL, "ACH_FIND_HIPDM1");
++		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ALL, "ACH_FIND_HIPDM1");
+ 	}
+ };
+ 
+@@ -805,6 +807,8 @@
+ void() PutClientInServer =
+ {
+ 	local	entity spot;
++
++	self.invuln_display = FALSE;
+ 
+    spot = SelectSpawnPoint ();
+ 
+@@ -1270,6 +1274,8 @@
+ void(float num_bubbles) DeathBubbles;
+ void() PlayerPreThink =
+ {
++	InvulnDisplayOff (self);
++
+ 	local	float	mspeed, aspeed;
+ 	local	float	r;
+ 
+@@ -1462,7 +1468,8 @@
+ 
+ 		if (self.invincible_finished < time)
+ 		{	// just stopped
+-			self.items = self.items - IT_INVULNERABILITY;
++			self.items = self.items - (self.items & IT_INVULNERABILITY);
++			InvulnDisplayOff (self);
+ 			self.invincible_time = 0;
+ 			self.invincible_finished = 0;
+ 		}
+@@ -1675,6 +1682,7 @@
+ 		self.jump_flag = self.velocity_z;
+ 
+ 	CheckPowerups ();
++	InvulnDisplayOn (self);
+ };
+ 
+ 
+@@ -1905,8 +1913,8 @@
+ 						if (attacker.invincible_finished)
+ 						{
+ 							msg_entity = attacker;
+-							WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-							WriteString(MSG_ONE, "ACH_SURVIVE_DISCHARGE");
++							if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++							if (achievements_on) WriteString(MSG_ONE, "ACH_SURVIVE_DISCHARGE");
+ 						}
+ 					}
+ 					else
+--- a/quakec_hipnotic/combat.qc
++++ b/quakec_hipnotic/combat.qc
+@@ -109,8 +109,8 @@
+ 		
+ 		if (attacker != self && attacker.flags & FL_MONSTER)
+ 		{
+-			WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-			WriteString(MSG_ALL, "ACH_FRIENDLY_FIRE");
++			if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++			if (achievements_on) WriteString(MSG_ALL, "ACH_FRIENDLY_FIRE");
+ 		}
+ 	}
+ 
+@@ -190,7 +190,13 @@
+ 
+ // save damage based on the target's armor level
+ 
+-	save = ceil(targ.armortype*damage);
++	if (targ.invincible_finished >= time)
++
++		save = 0;
++
++	else
++
++		save = ceil(targ.armortype*damage);
+ 	if (save >= targ.armorvalue)
+ 	{
+ 		save = targ.armorvalue;
+@@ -229,6 +235,7 @@
+ 			sound (targ, CHAN_ITEM, "items/protect3.wav", 1, ATTN_NORM);
+ 			self.invincible_sound = time + 2;
+ 		}
++		InvulnDisplayOn (targ);
+ 		return;
+ 	}
+ //MED
+--- /dev/null
++++ b/quakec_hipnotic/invuln.qc
+@@ -0,0 +1,60 @@
++/*
++==============================================================================
++
++INVULNERABILITY (Quake 1 Sacrilege and Occult Removal)
++
++The engine shows 666 in the armor counter, a pentagram icon and a red screen
++tint whenever IT_INVULNERABILITY is in a player's items. To avoid all of
++that, the powerup never sets IT_INVULNERABILITY; invincible_finished alone
++makes the player invulnerable.
++
++To show 999 instead, armorvalue holds 999 only between the end of
++PlayerPostThink and the start of the next PlayerPreThink, which is when the
++engine sends stats to the client. The real armor is kept in
++invuln_real_armor. Anything that needs the real value while the display may
++be on calls InvulnDisplayOff first.
++
++==============================================================================
++*/
++
++float INVULN_DISPLAY_ARMOR = 999;
++
++.float invuln_display;		// TRUE while armorvalue holds the display value
++.float invuln_real_armor;	// the player's real armor while it does
++
++void(entity p) InvulnDisplayOff =
++{
++	if (!p.invuln_display)
++		return;
++
++	p.armorvalue = p.invuln_real_armor;
++	p.invuln_display = FALSE;
++};
++
++void(entity p) InvulnDisplayOn =
++{
++	if (p.invuln_display)
++		return;
++
++	if (p.invincible_finished <= time)
++		return;
++
++	p.invuln_real_armor = p.armorvalue;
++	p.armorvalue = INVULN_DISPLAY_ARMOR;
++	p.invuln_display = TRUE;
++};
++
++/*
++==============================================================================
++
++STEAM ACHIEVEMENTS (Quake 1 Sacrilege and Occult Removal)
++
++Every achievement the game code grants is behind "if (achievements_on)". It is
++0, so achievements are off: some of their Steam icons show a pentagram. When
++the player turns achievements on, the installer sets it to 1 in the installed
++progs.dat. nosave: a saved game never brings back an old setting.
++
++==============================================================================
++*/
++
++nosave float achievements_on;
+--- a/quakec_hipnotic/items.qc
++++ b/quakec_hipnotic/items.qc
+@@ -280,6 +280,8 @@
+ 		value = 200;
+ 		bit = IT_ARMOR3;
+ 	}
++	InvulnDisplayOff (other);
++
+ 	if (other.armortype*other.armorvalue >= type*value)
+ 		return;
+ 
+@@ -1185,6 +1187,8 @@
+ 
+ 	if (self.classname == "item_artifact_invulnerability")
+ 	{
++		// never give the engine flag: it draws 666 and a pentagram on the HUD
++		other.items = other.items - (other.items & IT_INVULNERABILITY);
+ 		other.invincible_time = 1;
+ 		other.invincible_finished = time + 30;
+ 	}
+--- a/quakec_hipnotic/monsters/shambler.qc
++++ b/quakec_hipnotic/monsters/shambler.qc
+@@ -296,16 +296,16 @@
+ 	if (damage >= self.health && attacker.classname == "player" && attacker.weapon == IT_AXE)
+ 	{
+ 		msg_entity = attacker;
+-		WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ONE, "ACH_CLOSE_SHAVE");
++		if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ONE, "ACH_CLOSE_SHAVE");
+ 	}
+ 
+     // overload frags field for shambler dance achievement
+     if (damage >= self.health && attacker.classname == "player" && self.frags == 0)
+     {
+     	msg_entity = attacker;
+-        WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-        WriteString(MSG_ONE, "ACH_SHAMBLER_DANCE");
++        if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++        if (achievements_on) WriteString(MSG_ONE, "ACH_SHAMBLER_DANCE");
+     }
+ 
+ 	if (self.health <= 0)
+--- a/quakec_hipnotic/player.qc
++++ b/quakec_hipnotic/player.qc
+@@ -657,6 +657,7 @@
+ 
+    self.items = self.items - (self.items & IT_INVISIBILITY);
+ 	self.invisible_finished = 0;	// don't die as eyes
++	InvulnDisplayOff (self);
+ 	self.invincible_finished = 0;
+ 	self.super_damage_finished = 0;
+ 	self.radsuit_finished = 0;
+--- a/quakec_hipnotic/progs.src
++++ b/quakec_hipnotic/progs.src
+@@ -1,6 +1,7 @@
+ ../progs.dat
+ 
+ defs.qc
++invuln.qc
+ hipdefs.qc   //JIM
+ subs.qc
+ fight.qc
+--- a/quakec_hipnotic/triggers.qc
++++ b/quakec_hipnotic/triggers.qc
+@@ -61,15 +61,15 @@
+ 		WriteByte (MSG_ALL, SVC_FOUNDSECRET);
+ 		
+ 		msg_entity = self.enemy;
+-		WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ONE, "ACH_FIND_SECRET");
++		if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ONE, "ACH_FIND_SECRET");
+ 	}
+ 
+ 	if (self.enemy.classname == "player" && world.model == "maps/hip3m1.bsp" && self.message == "$map_not_supposed_be_here")
+ 	{
+ 		msg_entity = self.enemy;
+-		WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ONE, "ACH_FIND_SUPPOSED_BE_HERE");
++		if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ONE, "ACH_FIND_SUPPOSED_BE_HERE");
+ 	}
+ 
+ 	if (self.noise)
+--- a/quakec_mg1/client.qc
++++ b/quakec_mg1/client.qc
+@@ -71,6 +71,8 @@
+  
+ void() SetChangeParms =
+ {
++	InvulnDisplayOff (self);
++
+     if(reset_flag)
+     {
+         setspawnparms(self);
+@@ -410,34 +412,34 @@
+ 
+ 	if (campaign && world.model == "maps/e5end.bsp")
+  	{
+- 		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+- 		WriteString(MSG_ALL, "ACH_COMPLETE_E5END");
++ 		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++ 		if (achievements_on) WriteString(MSG_ALL, "ACH_COMPLETE_E5END");
+  		if (skill == 3)
+  		{
+-	 		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-	 		WriteString(MSG_ALL, "ACH_COMPLETE_E5END_NIGHTMARE"); 			
++	 		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++	 		if (achievements_on) WriteString(MSG_ALL, "ACH_COMPLETE_E5END_NIGHTMARE"); 			
+  		}
+  	}
+ 	else if (campaign && world.model == "maps/mgend.bsp")
+  	{
+- 		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+- 		WriteString(MSG_ALL, "ACH_COMPLETE_MGEND");
++ 		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++ 		if (achievements_on) WriteString(MSG_ALL, "ACH_COMPLETE_MGEND");
+  		if (skill == 3)
+  		{
+-	 		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-	 		WriteString(MSG_ALL, "ACH_COMPLETE_MGEND_NIGHTMARE"); 			
++	 		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++	 		if (achievements_on) WriteString(MSG_ALL, "ACH_COMPLETE_MGEND_NIGHTMARE"); 			
+  		}
+  	}
+ 
+  	if (world.model == "maps/e5m6.bsp" && nextmap == "e5sm2")
+  	{
+- 		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+- 		WriteString(MSG_ALL, "ACH_FIND_E5M8"); 	
++ 		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++ 		if (achievements_on) WriteString(MSG_ALL, "ACH_FIND_E5M8"); 	
+  	}
+  	if (world.model == "maps/mge1m1.bsp" && nextmap == "mge1m3")
+  	{
+- 		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+- 		WriteString(MSG_ALL, "ACH_FIND_MGE1M3"); 	
++ 		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++ 		if (achievements_on) WriteString(MSG_ALL, "ACH_FIND_MGE1M3"); 	
+  	}
+ 	
+ 	// Yoder merge Horde sept24 2021
+@@ -906,6 +908,8 @@
+ void() PutClientInServer =
+ {
+ 	local	entity spot;
++
++	self.invuln_display = FALSE;
+ 
+ 	self.classname = "player";
+ 	if (skill == 3 && !deathmatch)
+@@ -1497,6 +1501,8 @@
+ */
+ void() PlayerPreThink =
+ {
++	InvulnDisplayOff (self);
++
+ 	if (intermission_running)
+ 	{
+ 		IntermissionThink ();	// otherwise a button could be missed between
+@@ -1618,7 +1624,8 @@
+ 		
+ 		if (self.invincible_finished < time)
+ 		{	// just stopped
+-			self.items = self.items - IT_INVULNERABILITY;
++			self.items = self.items - (self.items & IT_INVULNERABILITY);
++			InvulnDisplayOff (self);
+ 			self.invincible_time = 0;
+ 			self.invincible_finished = 0;
+ 		}
+@@ -1753,6 +1760,7 @@
+ 	}
+ 
+ 	CheckPowerups ();
++	InvulnDisplayOn (self);
+ };
+ 
+ /*
+@@ -1942,8 +1950,8 @@
+ 						if (attacker.invincible_finished)
+ 						{
+ 							msg_entity = attacker;
+-							WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-							WriteString(MSG_ONE, "ACH_SURVIVE_DISCHARGE");
++							if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++							if (achievements_on) WriteString(MSG_ONE, "ACH_SURVIVE_DISCHARGE");
+ 						}
+ 					}
+ 					else
+--- a/quakec_mg1/combat.qc
++++ b/quakec_mg1/combat.qc
+@@ -165,8 +165,8 @@
+ 
+ 		if (attacker != self && attacker.flags & FL_MONSTER)
+ 		{
+-			WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-			WriteString(MSG_ALL, "ACH_FRIENDLY_FIRE");
++			if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++			if (achievements_on) WriteString(MSG_ALL, "ACH_FRIENDLY_FIRE");
+ 		}
+ 	}
+ 
+@@ -213,7 +213,13 @@
+ 
+ // save damage based on the target's armor level
+ 
+-	save = ceil(targ.armortype*damage);
++	if (targ.invincible_finished >= time)
++
++		save = 0;
++
++	else
++
++		save = ceil(targ.armortype*damage);
+ 	if (save >= targ.armorvalue)
+ 	{
+ 		save = targ.armorvalue;
+@@ -251,6 +257,7 @@
+ 			sound (targ, CHAN_ITEM, "items/protect3.wav", 1, ATTN_NORM);
+ 			self.invincible_sound = time + 2;
+ 		}
++		InvulnDisplayOn (targ);
+ 		return;
+ 	}
+ 
+--- a/quakec_mg1/horde.qc
++++ b/quakec_mg1/horde.qc
+@@ -775,6 +775,8 @@
+ 		value = 200;
+ 		bit = IT_ARMOR3;
+ 	}
++	InvulnDisplayOff (other);
++
+ 	if (other.armortype*other.armorvalue >= type*value)
+ 		return;
+ 		
+--- /dev/null
++++ b/quakec_mg1/invuln.qc
+@@ -0,0 +1,60 @@
++/*
++==============================================================================
++
++INVULNERABILITY (Quake 1 Sacrilege and Occult Removal)
++
++The engine shows 666 in the armor counter, a pentagram icon and a red screen
++tint whenever IT_INVULNERABILITY is in a player's items. To avoid all of
++that, the powerup never sets IT_INVULNERABILITY; invincible_finished alone
++makes the player invulnerable.
++
++To show 999 instead, armorvalue holds 999 only between the end of
++PlayerPostThink and the start of the next PlayerPreThink, which is when the
++engine sends stats to the client. The real armor is kept in
++invuln_real_armor. Anything that needs the real value while the display may
++be on calls InvulnDisplayOff first.
++
++==============================================================================
++*/
++
++float INVULN_DISPLAY_ARMOR = 999;
++
++.float invuln_display;		// TRUE while armorvalue holds the display value
++.float invuln_real_armor;	// the player's real armor while it does
++
++void(entity p) InvulnDisplayOff =
++{
++	if (!p.invuln_display)
++		return;
++
++	p.armorvalue = p.invuln_real_armor;
++	p.invuln_display = FALSE;
++};
++
++void(entity p) InvulnDisplayOn =
++{
++	if (p.invuln_display)
++		return;
++
++	if (p.invincible_finished <= time)
++		return;
++
++	p.invuln_real_armor = p.armorvalue;
++	p.armorvalue = INVULN_DISPLAY_ARMOR;
++	p.invuln_display = TRUE;
++};
++
++/*
++==============================================================================
++
++STEAM ACHIEVEMENTS (Quake 1 Sacrilege and Occult Removal)
++
++Every achievement the game code grants is behind "if (achievements_on)". It is
++0, so achievements are off: some of their Steam icons show a pentagram. When
++the player turns achievements on, the installer sets it to 1 in the installed
++progs.dat. nosave: a saved game never brings back an old setting.
++
++==============================================================================
++*/
++
++nosave float achievements_on;
+--- a/quakec_mg1/items.qc
++++ b/quakec_mg1/items.qc
+@@ -328,6 +328,8 @@
+ 		value = 200;
+ 		bit = IT_ARMOR3;
+ 	}
++	InvulnDisplayOff (other);
++
+ 	if (other.armortype*other.armorvalue >= type*value)
+ 		return;
+ 		
+@@ -1143,6 +1145,8 @@
+ 	}
+ 	if (self.classname == "item_artifact_invulnerability")
+ 	{
++		// never give the engine flag: it draws 666 and a pentagram on the HUD
++		other.items = other.items - (other.items & IT_INVULNERABILITY);
+ 		other.invincible_time = 1;
+ 		// Yoder Sept24 2021 Horde Merge
+ 		if (horde_ent)
+--- a/quakec_mg1/monsters/shambler.qc
++++ b/quakec_mg1/monsters/shambler.qc
+@@ -297,16 +297,16 @@
+ 	if (damage >= self.health && attacker.classname == "player" && attacker.weapon == IT_AXE)
+ 	{
+ 		msg_entity = attacker;
+-		WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ONE, "ACH_CLOSE_SHAVE");
++		if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ONE, "ACH_CLOSE_SHAVE");
+ 	}
+ 
+ 	// overload frags field for shambler dance achievement
+ 	if (damage >= self.health && attacker.classname == "player" && self.frags == 0)
+ 	{
+ 		msg_entity = attacker;
+-	    WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-	    WriteString(MSG_ONE, "ACH_SHAMBLER_DANCE");
++	    if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++	    if (achievements_on) WriteString(MSG_ONE, "ACH_SHAMBLER_DANCE");
+ 	}
+ 
+ 	if (self.health <= 0)
+--- a/quakec_mg1/player.qc
++++ b/quakec_mg1/player.qc
+@@ -560,6 +560,7 @@
+ 	
+ 	self.items = self.items - (self.items & IT_INVISIBILITY);
+ 	self.invisible_finished = 0;	// don't die as eyes
++	InvulnDisplayOff (self);
+ 	self.invincible_finished = 0;
+ 	self.super_damage_finished = 0;
+ 	self.radsuit_finished = 0;
+--- a/quakec_mg1/progs.src
++++ b/quakec_mg1/progs.src
+@@ -23,6 +23,7 @@
+ #includelist
+ 
+ defs.qc
++invuln.qc
+ math.qc
+ subs.qc
+ frametick.qc
+--- a/quakec_mg1/triggers.qc
++++ b/quakec_mg1/triggers.qc
+@@ -58,8 +58,8 @@
+ 		WriteByte (MSG_ALL, SVC_FOUNDSECRET);
+ 		
+ 		msg_entity = self.enemy;
+-		WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ONE, "ACH_FIND_SECRET");
++		if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ONE, "ACH_FIND_SECRET");
+ 	}
+ 
+ 	if (self.noise)
+--- a/quakec_mg3/client.qc
++++ b/quakec_mg3/client.qc
+@@ -69,6 +69,8 @@
+  
+ void() SetChangeParms =
+ {
++	InvulnDisplayOff (self);
++
+     if(reset_flag)
+     {
+         setspawnparms(self);
+@@ -423,34 +425,34 @@
+ 
+ 	if (campaign && world.model == "maps/e5end.bsp")
+  	{
+- 		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+- 		WriteString(MSG_ALL, "ACH_COMPLETE_E5END");
++ 		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++ 		if (achievements_on) WriteString(MSG_ALL, "ACH_COMPLETE_E5END");
+  		if (skill == 3)
+  		{
+-	 		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-	 		WriteString(MSG_ALL, "ACH_COMPLETE_E5END_NIGHTMARE"); 			
++	 		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++	 		if (achievements_on) WriteString(MSG_ALL, "ACH_COMPLETE_E5END_NIGHTMARE"); 			
+  		}
+  	}
+ 	else if (campaign && world.model == "maps/mgend.bsp")
+  	{
+- 		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+- 		WriteString(MSG_ALL, "ACH_COMPLETE_MGEND");
++ 		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++ 		if (achievements_on) WriteString(MSG_ALL, "ACH_COMPLETE_MGEND");
+  		if (skill == 3)
+  		{
+-	 		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-	 		WriteString(MSG_ALL, "ACH_COMPLETE_MGEND_NIGHTMARE"); 			
++	 		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++	 		if (achievements_on) WriteString(MSG_ALL, "ACH_COMPLETE_MGEND_NIGHTMARE"); 			
+  		}
+  	}
+ 
+  	if (world.model == "maps/e5m6.bsp" && nextmap == "e5sm2")
+  	{
+- 		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+- 		WriteString(MSG_ALL, "ACH_FIND_E5M8"); 	
++ 		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++ 		if (achievements_on) WriteString(MSG_ALL, "ACH_FIND_E5M8"); 	
+  	}
+  	if (world.model == "maps/mge1m1.bsp" && nextmap == "mge1m3")
+  	{
+- 		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+- 		WriteString(MSG_ALL, "ACH_FIND_MGE1M3"); 	
++ 		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++ 		if (achievements_on) WriteString(MSG_ALL, "ACH_FIND_MGE1M3"); 	
+  	}
+ 
+ 	if ((world.model == "maps/hub.bsp") && (serverflags & BLOODY_NIGHTMARE_NEWGAME) && (serverflags & BLOODY_NIGHTMARE_ACTIVE) && (nextmap == "secret2"))
+@@ -460,12 +462,12 @@
+ 
+ 	if ((campaign && world.model == "maps/boss.bsp") && (nextmap == "start" || nextmap == "map1"))
+ 	{
+-		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ALL, "ACH_COMPLETE_MG3"); 	
++		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ALL, "ACH_COMPLETE_MG3"); 	
+ 		if (skill == 3)
+ 		{
+-			WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-			WriteString(MSG_ALL, "ACH_COMPLETE_MG3_NIGHTMARE"); 	
++			if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++			if (achievements_on) WriteString(MSG_ALL, "ACH_COMPLETE_MG3_NIGHTMARE"); 	
+ 		}
+ 	}
+ 	
+@@ -858,6 +860,8 @@
+ void() PutClientInServer =
+ {
+ 	local	entity spot;
++
++	self.invuln_display = FALSE;
+ 
+ 	self.classname = "player";
+ 	self.takedamage = DAMAGE_AIM;
+@@ -1453,6 +1457,8 @@
+ */
+ void() PlayerPreThink =
+ {
++	InvulnDisplayOff (self);
++
+ 	if (intermission_running)
+ 	{
+ 		IntermissionThink ();	// otherwise a button could be missed between
+@@ -1576,7 +1582,8 @@
+ 		
+ 		if (self.invincible_finished < time)
+ 		{	// just stopped
+-			self.items = self.items - IT_INVULNERABILITY;
++			self.items = self.items - (self.items & IT_INVULNERABILITY);
++			InvulnDisplayOff (self);
+ 			self.invincible_time = 0;
+ 			self.invincible_finished = 0;
+ 		}
+@@ -1754,6 +1761,7 @@
+ 	// END AY Feb7 2026
+ 
+ 	CheckPowerups ();
++	InvulnDisplayOn (self);
+ };
+ 
+ /*
+@@ -1936,8 +1944,8 @@
+ 						if (attacker.invincible_finished)
+ 						{
+ 							msg_entity = attacker;
+-							WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-							WriteString(MSG_ONE, "ACH_SURVIVE_DISCHARGE");
++							if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++							if (achievements_on) WriteString(MSG_ONE, "ACH_SURVIVE_DISCHARGE");
+ 						}
+ 					}
+ 					else
+--- a/quakec_mg3/combat.qc
++++ b/quakec_mg3/combat.qc
+@@ -110,8 +110,8 @@
+ 
+ 		if (attacker != self && attacker.flags & FL_MONSTER)
+ 		{
+-			WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-			WriteString(MSG_ALL, "ACH_FRIENDLY_FIRE");
++			if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++			if (achievements_on) WriteString(MSG_ALL, "ACH_FRIENDLY_FIRE");
+ 		}
+ 	}
+ 
+@@ -195,7 +195,13 @@
+ 
+ // save damage based on the target's armor level
+ 
+-	save = ceil(targ.armortype*damage);
++	if (targ.invincible_finished >= time)
++
++		save = 0;
++
++	else
++
++		save = ceil(targ.armortype*damage);
+ 	if (save >= targ.armorvalue)
+ 	{
+ 		save = targ.armorvalue;
+@@ -233,6 +239,7 @@
+ 			sound (targ, CHAN_ITEM, "items/protect3.wav", 1, ATTN_NORM);
+ 			self.invincible_sound = time + 2;
+ 		}
++		InvulnDisplayOn (targ);
+ 		return;
+ 	}
+ 
+--- /dev/null
++++ b/quakec_mg3/invuln.qc
+@@ -0,0 +1,60 @@
++/*
++==============================================================================
++
++INVULNERABILITY (Quake 1 Sacrilege and Occult Removal)
++
++The engine shows 666 in the armor counter, a pentagram icon and a red screen
++tint whenever IT_INVULNERABILITY is in a player's items. To avoid all of
++that, the powerup never sets IT_INVULNERABILITY; invincible_finished alone
++makes the player invulnerable.
++
++To show 999 instead, armorvalue holds 999 only between the end of
++PlayerPostThink and the start of the next PlayerPreThink, which is when the
++engine sends stats to the client. The real armor is kept in
++invuln_real_armor. Anything that needs the real value while the display may
++be on calls InvulnDisplayOff first.
++
++==============================================================================
++*/
++
++float INVULN_DISPLAY_ARMOR = 999;
++
++.float invuln_display;		// TRUE while armorvalue holds the display value
++.float invuln_real_armor;	// the player's real armor while it does
++
++void(entity p) InvulnDisplayOff =
++{
++	if (!p.invuln_display)
++		return;
++
++	p.armorvalue = p.invuln_real_armor;
++	p.invuln_display = FALSE;
++};
++
++void(entity p) InvulnDisplayOn =
++{
++	if (p.invuln_display)
++		return;
++
++	if (p.invincible_finished <= time)
++		return;
++
++	p.invuln_real_armor = p.armorvalue;
++	p.armorvalue = INVULN_DISPLAY_ARMOR;
++	p.invuln_display = TRUE;
++};
++
++/*
++==============================================================================
++
++STEAM ACHIEVEMENTS (Quake 1 Sacrilege and Occult Removal)
++
++Every achievement the game code grants is behind "if (achievements_on)". It is
++0, so achievements are off: some of their Steam icons show a pentagram. When
++the player turns achievements on, the installer sets it to 1 in the installed
++progs.dat. nosave: a saved game never brings back an old setting.
++
++==============================================================================
++*/
++
++nosave float achievements_on;
+--- a/quakec_mg3/items.qc
++++ b/quakec_mg3/items.qc
+@@ -377,6 +377,8 @@
+ 		value = 200;
+ 		bit = IT_ARMOR3;
+ 	}
++	InvulnDisplayOff (other);
++
+ 	if (other.armortype*other.armorvalue >= type*value)
+ 		return;
+ 		
+@@ -1213,6 +1215,8 @@
+ 	}
+ 	if (self.classname == "item_artifact_invulnerability")
+ 	{
++		// never give the engine flag: it draws 666 and a pentagram on the HUD
++		other.items = other.items - (other.items & IT_INVULNERABILITY);
+ 		other.invincible_time = 1;
+ 		other.invincible_finished = time + 30;
+ 	}
+--- a/quakec_mg3/mg3_items.qc
++++ b/quakec_mg3/mg3_items.qc
+@@ -144,6 +144,9 @@
+ 	if (other.armortype < 0.3)
+ 		other.armortype = 0.3;
+ 	
++	InvulnDisplayOff (other);
++
++	
+ 	if (other.armorvalue >= 200)
+ 		return;
+ 	
+@@ -239,8 +242,8 @@
+ 	if (other.classname != "player")
+ 		return;
+ 
+-	WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-	WriteString(MSG_ALL, "ACH_FIND_MG3_SECRET");
++	if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++	if (achievements_on) WriteString(MSG_ALL, "ACH_FIND_MG3_SECRET");
+ 	
+ 	bprint("$mg3_selected_bloody_nightmare");
+ 	if (serverflags & BLOODY_NIGHTMARE_ACTIVE)
+--- a/quakec_mg3/monsters/mg3_super_shambler.qc
++++ b/quakec_mg3/monsters/mg3_super_shambler.qc
+@@ -468,16 +468,16 @@
+ 	if (damage >= self.health && attacker.classname == "player" && attacker.weapon == IT_AXE)
+ 	{
+ 		msg_entity = attacker;
+-		WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ONE, "ACH_CLOSE_SHAVE");
++		if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ONE, "ACH_CLOSE_SHAVE");
+ 	}
+ 
+ 	// overload frags field for shambler dance achievement
+ 	if (damage >= self.health && attacker.classname == "player" && self.frags == 0)
+ 	{
+ 		msg_entity = attacker;
+-	    WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-	    WriteString(MSG_ONE, "ACH_SHAMBLER_DANCE");
++	    if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++	    if (achievements_on) WriteString(MSG_ONE, "ACH_SHAMBLER_DANCE");
+ 	}
+ 
+ 	if (self.health <= 0)
+--- a/quakec_mg3/monsters/shambler.qc
++++ b/quakec_mg3/monsters/shambler.qc
+@@ -337,16 +337,16 @@
+ 	if (damage >= self.health && attacker.classname == "player" && attacker.weapon == IT_AXE)
+ 	{
+ 		msg_entity = attacker;
+-		WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ONE, "ACH_CLOSE_SHAVE");
++		if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ONE, "ACH_CLOSE_SHAVE");
+ 	}
+ 
+ 	// overload frags field for shambler dance achievement
+ 	if (damage >= self.health && attacker.classname == "player" && self.frags == 0)
+ 	{
+ 		msg_entity = attacker;
+-	    WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-	    WriteString(MSG_ONE, "ACH_SHAMBLER_DANCE");
++	    if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++	    if (achievements_on) WriteString(MSG_ONE, "ACH_SHAMBLER_DANCE");
+ 	}
+ 
+ 	if (self.health <= 0)
+--- a/quakec_mg3/player.qc
++++ b/quakec_mg3/player.qc
+@@ -587,6 +587,7 @@
+ 	
+ 	self.items = self.items - (self.items & IT_INVISIBILITY);
+ 	self.invisible_finished = 0;	// don't die as eyes
++	InvulnDisplayOff (self);
+ 	self.invincible_finished = 0;
+ 	self.super_damage_finished = 0;
+ 	self.radsuit_finished = 0;
+--- a/quakec_mg3/progs.src
++++ b/quakec_mg3/progs.src
+@@ -23,6 +23,7 @@
+ #includelist
+ 
+ defs.qc
++invuln.qc
+ math.qc
+ subs.qc
+ frametick.qc
+--- a/quakec_mg3/triggers.qc
++++ b/quakec_mg3/triggers.qc
+@@ -70,8 +70,8 @@
+ 		WriteByte (MSG_ALL, SVC_FOUNDSECRET);
+ 		
+ 		msg_entity = self.enemy;
+-		WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ONE, "ACH_FIND_SECRET");
++		if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ONE, "ACH_FIND_SECRET");
+ 	}
+ 
+ 	if (self.noise)
+--- a/quakec_rogue/client.qc
++++ b/quakec_rogue/client.qc
+@@ -54,6 +54,8 @@
+ 
+ void() SetChangeParms =
+ {
++	InvulnDisplayOff (self);
++
+ 	if (self.health <= 0 || deathmatch)
+ 	{
+ 		SetNewParms ();
+@@ -393,8 +395,8 @@
+ 
+ 	if (campaign && world.model == "maps/r1m7.bsp")
+ 	{
+-		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ALL, "ACH_COMPLETE_R1M7");
++		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ALL, "ACH_COMPLETE_R1M7");
+ 	}
+ };
+ 
+@@ -835,6 +837,8 @@
+ void() PutClientInServer =
+ {
+ 	local	entity spot;
++
++	self.invuln_display = FALSE;
+ 
+ 	self.classname = "player";
+ 	if (skill == 3 && !deathmatch)
+@@ -1304,6 +1308,8 @@
+ */
+ void() PlayerPreThink =
+ {
++	InvulnDisplayOff (self);
++
+ 	local	float	mspeed, aspeed;
+ 	local	float	r;
+ 
+@@ -1462,7 +1468,8 @@
+ 		
+ 		if (self.invincible_finished < time)
+ 		{	// just stopped
+-			self.items = self.items - IT_INVULNERABILITY;
++			self.items = self.items - (self.items & IT_INVULNERABILITY);
++			InvulnDisplayOff (self);
+ 			self.invincible_time = 0;
+ 			self.invincible_finished = 0;
+ 		}
+@@ -1641,6 +1648,7 @@
+ 		self.jump_flag = self.velocity_z;
+ 
+ 	CheckPowerups ();
++	InvulnDisplayOn (self);
+ };
+ 
+ 
+@@ -1907,8 +1915,8 @@
+ 						if (attacker.invincible_finished)
+ 						{
+ 							msg_entity = attacker;
+-							WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-							WriteString(MSG_ONE, "ACH_SURVIVE_DISCHARGE");
++							if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++							if (achievements_on) WriteString(MSG_ONE, "ACH_SURVIVE_DISCHARGE");
+ 						}
+ 					}
+ 					else
+--- a/quakec_rogue/combat.qc
++++ b/quakec_rogue/combat.qc
+@@ -106,8 +106,8 @@
+ 		
+ 		if (attacker != self && attacker.flags & FL_MONSTER)
+ 		{
+-			WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-			WriteString(MSG_ALL, "ACH_FRIENDLY_FIRE");
++			if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++			if (achievements_on) WriteString(MSG_ALL, "ACH_FRIENDLY_FIRE");
+ 		}
+ 	}
+ 
+@@ -189,7 +189,12 @@
+ 
+ //ZOID--
+ 	if (TeamArmorDam(targ, inflictor, attacker, damage))
+-		save = ceil(targ.armortype*damage);
++	{
++		if (targ.invincible_finished >= time)
++			save = 0;
++		else
++			save = ceil(targ.armortype*damage);
++	}
+ 	else
+ 		save = 0;
+ //--ZOID
+@@ -233,6 +238,7 @@
+ 			sound (targ, CHAN_ITEM, "items/protect3.wav", 1, ATTN_NORM);
+ 			targ.invincible_sound = time + 2;
+ 		}
++		InvulnDisplayOn (targ);
+ 		return;
+ 	}
+ 
+--- a/quakec_rogue/ending.qc
++++ b/quakec_rogue/ending.qc
+@@ -270,12 +270,12 @@
+ 
+ 		if (campaign && world.model == "maps/r2m8.bsp")
+ 		{
+-			WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-			WriteString(MSG_ALL, "ACH_COMPLETE_R2M8");
++			if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++			if (achievements_on) WriteString(MSG_ALL, "ACH_COMPLETE_R2M8");
+ 	 		if (skill == 3)
+ 	 		{
+-		 		WriteByte (MSG_ALL, SVC_ACHIEVEMENT);
+-		 		WriteString(MSG_ALL, "ACH_COMPLETE_R2M8_NIGHTMARE"); 			
++		 		if (achievements_on) WriteByte (MSG_ALL, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		 		if (achievements_on) WriteString(MSG_ALL, "ACH_COMPLETE_R2M8_NIGHTMARE"); 			
+ 	 		}
+ 		}
+ 		
+--- /dev/null
++++ b/quakec_rogue/invuln.qc
+@@ -0,0 +1,60 @@
++/*
++==============================================================================
++
++INVULNERABILITY (Quake 1 Sacrilege and Occult Removal)
++
++The engine shows 666 in the armor counter, a pentagram icon and a red screen
++tint whenever IT_INVULNERABILITY is in a player's items. To avoid all of
++that, the powerup never sets IT_INVULNERABILITY; invincible_finished alone
++makes the player invulnerable.
++
++To show 999 instead, armorvalue holds 999 only between the end of
++PlayerPostThink and the start of the next PlayerPreThink, which is when the
++engine sends stats to the client. The real armor is kept in
++invuln_real_armor. Anything that needs the real value while the display may
++be on calls InvulnDisplayOff first.
++
++==============================================================================
++*/
++
++float INVULN_DISPLAY_ARMOR = 999;
++
++.float invuln_display;		// TRUE while armorvalue holds the display value
++.float invuln_real_armor;	// the player's real armor while it does
++
++void(entity p) InvulnDisplayOff =
++{
++	if (!p.invuln_display)
++		return;
++
++	p.armorvalue = p.invuln_real_armor;
++	p.invuln_display = FALSE;
++};
++
++void(entity p) InvulnDisplayOn =
++{
++	if (p.invuln_display)
++		return;
++
++	if (p.invincible_finished <= time)
++		return;
++
++	p.invuln_real_armor = p.armorvalue;
++	p.armorvalue = INVULN_DISPLAY_ARMOR;
++	p.invuln_display = TRUE;
++};
++
++/*
++==============================================================================
++
++STEAM ACHIEVEMENTS (Quake 1 Sacrilege and Occult Removal)
++
++Every achievement the game code grants is behind "if (achievements_on)". It is
++0, so achievements are off: some of their Steam icons show a pentagram. When
++the player turns achievements on, the installer sets it to 1 in the installed
++progs.dat. nosave: a saved game never brings back an old setting.
++
++==============================================================================
++*/
++
++nosave float achievements_on;
+--- a/quakec_rogue/items.qc
++++ b/quakec_rogue/items.qc
+@@ -280,6 +280,8 @@
+ 		value = 200;
+ 		bit = IT2_ARMOR3;
+ 	}
++	InvulnDisplayOff (other);
++
+ 	if (other.armortype*other.armorvalue >= type*value)
+ 		return;
+ 		
+@@ -1386,6 +1388,8 @@
+ //	if (self.classname == "item_artifact_invulnerability")
+ 	if (self.netname == "$qc_pentagram_of_protection")
+ 	{
++		// never give the engine flag: it draws 666 and a pentagram on the HUD
++		other.items = other.items - (other.items & IT_INVULNERABILITY);
+ 		other.invincible_time = 1;
+ 		other.invincible_finished = time + 30;
+ 	}
+--- a/quakec_rogue/player.qc
++++ b/quakec_rogue/player.qc
+@@ -635,6 +635,7 @@
+ 	
+ 	self.items = self.items - (self.items & IT_INVISIBILITY);
+ 	self.invisible_finished = 0;	// don't die as eyes
++	InvulnDisplayOff (self);
+ 	self.invincible_finished = 0;
+ 	self.super_damage_finished = 0;
+ 	self.radsuit_finished = 0;
+--- a/quakec_rogue/progs.src
++++ b/quakec_rogue/progs.src
+@@ -1,6 +1,7 @@
+ progs.dat
+ 
+ defs.qc
++invuln.qc
+ teamplay.qc		// ZOID - teamplay stuff
+ runes.qc
+ motd.qc
+--- a/quakec_rogue/shambler.qc
++++ b/quakec_rogue/shambler.qc
+@@ -296,16 +296,16 @@
+ 	if (damage >= self.health && attacker.classname == "player" && attacker.weapon == IT_AXE)
+ 	{
+ 		msg_entity = attacker;
+-		WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ONE, "ACH_CLOSE_SHAVE");
++		if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ONE, "ACH_CLOSE_SHAVE");
+ 	}
+ 
+     // overload frags field for shambler dance achievement
+     if (damage >= self.health && attacker.classname == "player" && self.frags == 0)
+     {
+     	msg_entity = attacker;
+-        WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-        WriteString(MSG_ONE, "ACH_SHAMBLER_DANCE");
++        if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++        if (achievements_on) WriteString(MSG_ONE, "ACH_SHAMBLER_DANCE");
+     }
+ 
+ 	if (self.health <= 0)
+--- a/quakec_rogue/triggers.qc
++++ b/quakec_rogue/triggers.qc
+@@ -61,8 +61,8 @@
+ 		WriteByte (MSG_ALL, SVC_FOUNDSECRET);
+ 
+ 		msg_entity = self.enemy;
+-		WriteByte (MSG_ONE, SVC_ACHIEVEMENT);
+-		WriteString(MSG_ONE, "ACH_FIND_SECRET");
++		if (achievements_on) WriteByte (MSG_ONE, SVC_ACHIEVEMENT); // only when turned on (Quake 1 Sacrilege and Occult Removal)
++		if (achievements_on) WriteString(MSG_ONE, "ACH_FIND_SECRET");
+ 	}
+ 
+ 	if (self.noise)
